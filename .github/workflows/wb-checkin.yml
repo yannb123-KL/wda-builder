@@ -1,0 +1,20 @@
+name: WorkBuddy Daily Checkin Wake
+
+on:
+  schedule:
+    # 00:03 / 00:13 / 00:23 北京时间 = 16:03 / 16:13 / 16:23 UTC（前一日）
+    - cron: '3 16 * * *'
+    - cron: '13 16 * * *'
+    - cron: '23 16 * * *'
+  workflow_dispatch:
+
+jobs:
+  claim:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wake checkin service and claim
+        run: |
+          set -x
+          URL=$(echo 'aHR0cHM6Ly9kYWlseS1hdXRvLWNoZWNraW4tMTA1MzYuYXBwLndvcmtidWRkeS5ob3N0L2NsYWltP2s9d2ItY2hlY2tpbi0yMDI2JnNoYXJlY29kZT1WTE1OUUNXSkZa' | base64 -d)
+          curl -sS -m 60 "$URL" || true
+          echo
