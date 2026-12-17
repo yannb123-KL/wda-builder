@@ -2,10 +2,9 @@ name: WorkBuddy Daily Checkin Wake
 
 on:
   schedule:
-    # 00:03 / 00:13 / 00:23 北京时间 = 16:03 / 16:13 / 16:23 UTC（前一日）
-    - cron: '3 16 * * *'
-    - cron: '13 16 * * *'
-    - cron: '23 16 * * *'
+    # 每小时第 3 分钟跑一次（避开整点高峰，减少 GitHub 调度延迟）
+    # 00:03 北京时间起，全天 24 次兜底，幂等重复领也安全
+    - cron: '3 * * * *'
   workflow_dispatch:
 
 jobs:
